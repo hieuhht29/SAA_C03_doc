@@ -270,7 +270,7 @@
 - **Route Table:** quy định traffic từ subnet đi đâu; mỗi subnet gắn với 1 route table (mặc định là Main Route Table nếu không gán riêng).
 - **Public Subnet:** có route tới IGW. **Private Subnet:** không có route trực tiếp tới IGW (ra ngoài phải qua NAT Gateway).
 - **Bastion Host:** EC2 đặt ở public subnet, dùng làm "cửa ngõ" SSH/RDP vào các instance ở private subnet → hiện nay thường thay bằng **Session Manager** để không cần mở port 22/3389.
-- **Egress-Only Internet Gateway:** giống NAT Gateway nhưng dành cho **IPv6** (stateless, chỉ cho phép traffic ra, chặn traffic vào).
+- **Egress-Only Internet Gateway:** giống NAT Gateway nhưng dành cho **IPv6** (**stateful**: cho phép instance khởi tạo kết nối ra ngoài và nhận response trả về, nhưng chặn mọi kết nối **khởi tạo từ Internet vào**).
 
 💡 *"EC2 ở private subnet cần SSH vào để debug, nhưng không muốn mở port 22 ra Internet" → Bastion Host (hoặc tốt hơn: Session Manager).*
 
